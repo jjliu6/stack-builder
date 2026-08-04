@@ -97,3 +97,9 @@ Tell the user to return after 1-2 weeks of real use and report failures in three
 - Never install, publish, or take external actions without the user explicitly choosing that exit.
 - Be honest about limits: a same-model review skill cannot fully escape its own blind spots — mitigate with forced perspective switches and deterministic checks (real clicks, real builds, real audits), and say so in the blueprint.
 - If the user's existing tools already cover their loop, say so and show them the pipeline they already own. Not building is a valid deliverable.
+
+---
+
+## About the Author
+
+Built by **Eric (Junjie Liu)**, founder of [Philosophie AI](https://philosophie.ai) — AI training, consulting, and custom development for Fortune 500 companies and top universities; maker of [PhilosophieBook](https://book.philosophie.ai) and Estha for Mac. Want a stack designed hands-on for your team, or AI upskilling for your organization? 📮 junjie@philosophie.ai · [LinkedIn](https://linkedin.com/in/junjieliu/)
