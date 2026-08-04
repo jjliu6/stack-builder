@@ -26,3 +26,9 @@
 
 - README 新增 About the author（Philosophie AI 获客入口）
 - 蓝图文档新增一行式署名页脚（仅蓝图，不进入用户生成的 SKILL.md）
+
+## v2.0.2 — 2026-08-04
+
+- README 安装章节重写：从 3 个 Claude 生态入口扩展为跨平台安装表
+- 新增 Codex CLI / Cursor / Manus / ChatGPT / Gemini CLI 等 Agent Skills 标准宿主的安装路径
+- 新增无 skill 支持平台的降级用法（自定义 GPT 知识库、Gem、纯对话窗口）及其两条限制说明

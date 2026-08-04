@@ -28,11 +28,27 @@ Say **"build my stack"** to an agent with this skill installed. It will:
 
 ## Install
 
-- **Claude (claude.ai / Cowork)**: zip the `stack-builder/` folder as `stack-builder.skill` and send it to a chat to save it — or grab the release file.
-- **Claude Code**: copy the folder to `~/.claude/skills/stack-builder/`.
-- **OpenClaw**: `clawhub install <owner>/stack-builder` (once published on [ClawHub](https://clawhub.ai)).
+`stack-builder` is one plain `SKILL.md` — YAML frontmatter plus markdown, no code, no dependencies. Since [Agent Skills](https://agentskills.io) became an open standard, dozens of agents read the same folder, so this is not a Claude-only skill.
 
-Then just say: `build my stack` / `帮我建我自己的 stack`.
+**If your agent supports skills**, drop the `stack-builder/` folder into its skills directory:
+
+| Agent | Where it goes |
+|---|---|
+| **Claude Code** | `~/.claude/skills/stack-builder/` |
+| **Claude** (claude.ai / desktop / Cowork) | zip the folder, rename it `stack-builder.skill`, send it to a chat to save it — or grab the release file |
+| **Codex CLI** | `~/.codex/skills/stack-builder/` — or `.agents/skills/` for one project |
+| **Cursor** | `~/.cursor/skills/stack-builder/` — or `.cursor/skills/` to share it via git |
+| **Manus** | Skills → **+ Add** → upload the zipped folder, or import this repo from GitHub |
+| **ChatGPT** | Plugins → Skills → **+** → upload (personal skills are Business/Enterprise/Edu only for now) |
+| **OpenClaw** | `clawhub install <owner>/stack-builder` (once published on [ClawHub](https://clawhub.ai)) |
+| **Gemini CLI, Goose, VS Code / Copilot, Windsurf, Junie, Kiro…** | same pattern, their own skills directory |
+
+Then just say: `build my stack` / `帮我建我自己的 stack`. On agents that list skills by slash command (Manus, Codex), `/stack-builder` works too.
+
+**If your agent has no skills support** — a custom GPT, a Gemini Gem, a bare chat window — paste everything below the frontmatter into whatever that platform calls its instructions field, then say `build my stack`. Two caveats:
+
+- The body runs ~11k characters, over a custom GPT's 8k instructions cap. Upload `SKILL.md` as a Knowledge file instead and point the Instructions box at it.
+- Phase 0 harvests whatever context the host exposes — installed skills, project docs, connected tools. In a bare chat window there is none, so the skill leans harder on the interview. It still works; it just asks more.
 
 ## Origin
 
