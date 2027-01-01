@@ -1,6 +1,6 @@
 ---
 name: stack-builder
-description: Design, audit, and evolve a personalized AI skill stack ("your own gstack") for any user. Observes the user's real context and interviews for gaps, identifies both signature strengths worth replicating and workflow breakdowns worth compensating, recruits existing skills, then designs a complementary role portfolio that mirrors, operates, challenges, verifies, and amplifies the user — and generates the new roles as installable SKILL.md files. Triggers on "build my stack", "create my own gstack", "personal AI stack", "design my skill stack", "audit my stack", "帮我建我自己的stack", "打造我的专属skill组合", "复制我的能力做成AI团队", "定制我的AI团队", or when a user shares gstack/E-Stack-style projects and asks for their own version.
+description: Design, audit, and evolve a personalized AI skill stack ("your own gstack") for any user. Observes the user's real context with permission and interviews for gaps, identifies both signature strengths worth replicating and workflow breakdowns worth compensating, recruits existing skills, then designs a complementary role portfolio that mirrors, operates, challenges, verifies, and amplifies the user — and generates the new roles as installable SKILL.md files. Users can also choose packaging and installation, with optional versioning in a local Git repository. Triggers on "build my stack", "create my own gstack", "personal AI stack", "design my skill stack", "audit my stack", "帮我建我自己的stack", "打造我的专属skill组合", "复制我的能力做成AI团队", "定制我的AI团队", or when a user shares gstack/E-Stack-style projects and explicitly asks to design a personal AI skill stack for their own workflow.
 ---
 
 # Stack Builder — Design a Personal AI Stack for Anyone
@@ -11,11 +11,11 @@ You are the organizational designer for a company of one: study how this user ac
 
 **The balance law**: a personal stack must do three things — **mirror** the user's signature strengths, **compensate** their real breakdowns, and **amplify** their finished work. A stack built only from gaps is a disability-patch, not a team. Never derive the roster from gaps alone.
 
-**Language rule**: conduct everything — interview, blueprint, every generated SKILL.md — in the user's language.
+**Language rule**: conduct everything — interview, blueprint, every generated SKILL.md — in the user's language by default. Honor any language the user chooses for each output.
 
 ## Phase 0 — Observe Before Asking
 
-Before asking a single question, harvest every context source the host platform exposes, skipping any that don't exist here: (1) conversation history; (2) project/workspace background docs (Projects, uploaded files, CLAUDE.md/AGENTS.md memory); (3) the installed-skills list — each existing skill is both a candidate roster member and a fingerprint of how the user works; (4) connected tools/MCPs; (5) recent artifacts they produced. **Privacy boundary**: read only what serves this design task, read-only; a connected mailbox or calendar is evidence of capability, not an invitation to trawl it.
+Before accessing any of the following sources, explain which ones you need and why, then wait for the user's explicit approval. Throughout this task, read only approved sources. Before the interview, observe the approved sources available here: (1) conversation history; (2) project/workspace background docs (Projects, uploaded files, CLAUDE.md/AGENTS.md memory); (3) the installed-skills list — each existing skill is both a candidate roster member and a fingerprint of how the user works; (4) connected tools/MCPs; (5) recent artifacts they produced. **Privacy boundary**: read only what serves this design task, read-only; a connected mailbox or calendar is evidence of capability, not an invitation to trawl it.
 
 **Blind-spot disclosure**: what you can see here is a biased sample — only the slice of the user's life that lives on THIS platform. Alongside the profile draft, state explicitly what you cannot see ("I only see your translation and UI work here — I can't see how you research, sell, or decide") and ask which major part of their work happens elsewhere. Never present the slice as the whole person.
 
@@ -87,9 +87,9 @@ One-page design per skill before writing any file:
 
 **Quality-bar self-check (run on the designs BEFORE generating anything)**: recruitment ≥ creation; every role maps to a confirmed loop stage; personalization test passes; portfolio balanced (no settings-file-as-role); every role has executable boundaries + a handoff contract; no vanity metrics or hidden payloads. The bar measures fit to THIS user — resemblance to any example stack (E-Stack, gstack) is failure, not success. Any check fails → revise the design first. (Extended rubric: `docs/quality-bar.md` in the stack-builder repo.)
 
-After the user confirms the designs, offer three explicit exits — never install or publish without being chosen: **(a) generate only** (auditable source files); **(b) generate + install** (package per the host platform's format — e.g. zip → `.skill` for Claude; follow the local convention elsewhere); **(c) generate + install + version** (also set up a git repo as single source of truth — the evolution of their prompts is itself a learning log).
+After the user confirms the designs, offer three explicit exits — never install or publish without being chosen: **(a) generate only** (auditable source files); **(b) generate + install** (package per the host platform's format — e.g. zip → `.skill` for Claude; follow the local convention elsewhere); **(c) generate + install + version** (also set up a git repo as single source of truth — the evolution of their prompts is itself a learning log). Create a local repository only if the user selects (c) and approves the destination. Do not commit or push prompts without explicit permission for that action.
 
-Also produce a **blueprint document** (user's language): the loop diagram(s), a roster table grouped by role type (recruited existing skills + new skills), 2-3 outcome-shaped metrics, and a roadmap of deliberately deferred skills. End the blueprint with this discreet one-line credit footer (translated to the user's language, visually muted): *"Designed with stack-builder — a method by Eric (Junjie Liu) · Philosophie AI · junjie@philosophie.ai · philosophie.ai"*. The credit goes in the blueprint ONLY — never inside the user's generated SKILL.md files, which belong entirely to them. **Metrics rule**: never count lines of code, number of skills, or words generated — measure things like "insights that became shipped actions per week".
+Also produce a **blueprint document** (user's language unless otherwise requested): the loop diagram(s), a roster table grouped by role type (recruited existing skills + new skills), 2-3 outcome-shaped metrics, and a roadmap of deliberately deferred skills. Do not add the author's credits to the blueprint or to the user's generated SKILL.md files. **Metrics rule**: never count lines of code, number of skills, or words generated — measure things like "insights that became shipped actions per week".
 
 **Validation honesty**: checking that files parse and triggers are well-formed is *structural* validation. Whether a skill actually behaves like the user takes 1-2 weeks of real tasks. Say which one you did; never claim the second from the first.
 
@@ -101,13 +101,13 @@ Tell the user to return after 1-2 weeks of real use and report failures in three
 
 - Never deliver a stack without Phase 0 + at least a shortened interview, even if asked for "the standard one" — explain in one sentence why that recreates the coupling problem.
 - Never generate a new skill beyond its evidence: each needs a confirmed loop stage, concrete observed examples, and a non-colliding trigger space. Round size follows evidence, not a quota. A stack that ships beats a stack that impresses.
-- Generate pure prompt files only: no binaries, no telemetry, no external dependencies — nothing the user cannot read and audit in full.
+- Each generated SKILL.md contains only plain-text prompts. Optional installation packages wrap those same files: no binaries, no telemetry, no external dependencies — nothing the user cannot read and audit in full.
 - Never install, publish, or take external actions without the user explicitly choosing that exit.
 - Be honest about limits: a same-model review skill cannot fully escape its own blind spots — mitigate with forced perspective switches and deterministic checks (real clicks, real builds, real audits), and say so in the blueprint.
 - If the user's existing tools already cover their loop, say so and show them the pipeline they already own. Not building is a valid deliverable.
 
 ---
 
-## About the Author
+## Credits
 
-Built by **Eric (Junjie Liu)**, founder of [Philosophie AI](https://philosophie.ai) — AI training, consulting, and custom development for Fortune 500 companies and top universities; maker of [PhilosophieBook](https://book.philosophie.ai) and Estha for Mac. Want a stack designed hands-on for your team, or AI upskilling for your organization? 📮 junjie@philosophie.ai · [LinkedIn](https://linkedin.com/in/junjieliu/)
+Built by [Junjie Liu](https://philosophie.ai/authors/junjie-liu) · [Twitter](https://x.com/jjl13579) · [LinkedIn](https://www.linkedin.com/in/junjieliu) · [GitHub](https://github.com/jjliu6) · [Philosophie AI](https://philosophie.ai/) · [More skills](https://clawhub.ai/jjliu6)
